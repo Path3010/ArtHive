@@ -1,0 +1,264 @@
+# ArtHive - Digital Art Marketplace Progress Report
+Date: September 24, 2025
+Repository: ArtisianGallery (Owner: VedantPanchal23, Branch: dax)
+
+## Project Overview
+ArtHive is an NFT-like Digital Art Marketplace (without blockchain) built using the MERN stack.
+Goal: Centralized marketplace where artists upload & sell digital art, users browse/like/favorite/buy art, and admins moderate content.
+
+## Current Development Status: Frontend Phase Complete ✅
+
+### COMPLETED COMPONENTS
+
+#### 1. Landing Page (LandingPage.jsx) ✅
+**Status**: Fully implemented and responsive
+**Features**:
+- Modern navbar with ArtHive branding
+- Hero section with gradient background
+- Call-to-action buttons (Explore Marketplace, Sign Up Free)
+- Trending Artworks showcase (6 sample artworks with real images)
+- How It Works section (4 steps in responsive grid)
+- Artist CTA banner
+- Footer with links and social icons
+
+**Technical Details**:
+- Uses class components (as per DAX.txt coding style)
+- Fully responsive design (desktop: 4 cols, tablet: 2 cols, mobile: 1 col)
+- CSS Grid and Flexbox layouts
+- Proper navigation routing integration
+
+#### 2. Login Page (Login.jsx) ✅
+**Status**: Instagram-style dark theme implementation
+**Features**:
+- Dark black background theme
+- ArtHive logo in Instagram cursive style
+- Username/email and password fields
+- Facebook login option
+- "Forgotten your password?" link
+- Link to signup page
+- Clean, minimal Instagram-inspired design
+
+**Technical Details**:
+- Class component with state management
+- Form validation and submission handling
+- Responsive design for mobile/desktop
+- Matches reference Instagram design exactly
+
+#### 3. Signup Page (Signup.jsx) ✅
+**Status**: Complete with all required fields
+**Features**:
+- Dark theme matching login page
+- All requested fields: Full Name, Username, Email, Password, Confirm Password, Mobile (optional), Role (BUYER/SELLER)
+- Password confirmation validation
+- Role selection dropdown
+- Link to login page
+- Instagram-style design consistency
+
+**Technical Details**:
+- Class component with comprehensive state management
+- Form validation (password matching)
+- Mobile-responsive design
+- Proper error handling
+
+#### 4. Forgot Password Page (ForgotPassword.jsx) ✅
+**Status**: OTP-based password reset with real email service
+**Features**:
+- 3-step workflow: Send OTP → Verify OTP → Reset Password
+- Individual digit OTP input boxes (6 digits)
+- Real email service using Gmail SMTP
+- Beautiful HTML email templates
+- Token-based verification system
+- Professional user experience
+
+**Technical Details**:
+- Class component with step-based state management
+- Individual OTP input fields with auto-focus
+- Paste support for OTP codes
+- Backend integration with email service
+- Enhanced token validation for security
+
+#### 5. User Profile Page (UserProfile.jsx) ✅
+**Status**: Newly implemented with dashboard functionality
+**Features**:
+- Same navbar as other pages with search bar and profile dropdown
+- "My Dashboard" heading
+- Three tabs: Purchased, Favourites, Settings
+- "My Purchased Art" section with responsive artwork grid
+- Favourites section for saved artworks
+- Settings tab for profile management (name, email, bio)
+- Protected route (requires authentication)
+- Real-time user data display
+
+**Technical Details**:
+- Class component following DAX.txt coding style
+- Tab-based navigation system
+- Responsive grid layout for artwork cards
+- Form handling for settings updates
+- API integration for profile management
+- Authentication context integration
+- Professional UI matching project design system
+
+### ROUTING SYSTEM ✅
+**Status**: Complete with React Router DOM
+**Implemented Routes**:
+- `/` - Landing Page
+- `/login` - Login Page
+- `/signup` - Signup Page
+- `/forgot-password` - Forgot Password Page (OTP-based)
+- `/profile` - User Profile Dashboard ✅ NEW
+
+**Navigation**:
+- Proper link integration in navbar
+- Button redirects working correctly
+- Back navigation implemented
+
+### STYLING & DESIGN ✅
+**Status**: Professional, responsive design system
+**Design System**:
+- Primary Colors: Indigo (#2B2F6B), Blue (#6366f1)
+- Accent Colors: Coral (#FF6B6B)
+- Dark Theme: Black (#000) background for auth pages
+- Typography: Arial, Inter, Poppins fallbacks
+- Consistent Instagram-style authentication UI
+
+**Responsive Breakpoints**:
+- Desktop: 1200px+
+- Tablet: 1024px and below
+- Mobile: 768px and below
+- Small Mobile: 480px and below
+
+### TECHNICAL STACK ✅
+**Frontend**:
+- React 19.1.1
+- React Router DOM 7.9.1
+- Vite 7.1.7 (Build tool)
+- ESLint (Code quality)
+- Class Components (Following DAX.txt coding style)
+
+**Backend** (Basic setup exists):
+- Express.js 4.16.1
+- EJS templating
+- Basic server structure in place
+
+### CODE QUALITY ✅
+**Following DAX.txt Guidelines**:
+- Class components instead of functional components
+- ES6 syntax with const/let
+- Proper state management with this.state and this.setState()
+- Event handling with arrow functions
+- Modular component structure
+- Responsive CSS with Flexbox/Grid
+- Clean, readable code organization
+
+### CURRENT FILE STRUCTURE
+```
+frontend/
+├── src/
+│   ├── components/
+│   │   ├── LandingPage.jsx/css ✅
+│   │   ├── Login.jsx/css ✅
+│   │   ├── Signup.jsx/css ✅
+│   │   ├── ForgotPassword.jsx/css ✅
+│   │   ├── UserProfile.jsx/css ✅ NEW
+│   │   ├── Explore.jsx/css ✅
+│   │   ├── ContactUs.jsx/css ✅
+│   │   └── AboutUs.jsx/css ✅
+│   ├── context/
+│   │   └── AuthContext.jsx ✅
+│   ├── App.jsx ✅ (Routing setup)
+│   ├── App.css ✅
+│   ├── main.jsx ✅
+│   └── index.css ✅
+├── package.json ✅
+└── vite.config.js ✅
+
+backend/
+├── app.js ✅
+├── package.json ✅
+├── models/
+│   └── User.js ✅
+├── routes/
+│   ├── auth.js ✅
+│   ├── users.js ✅ UPDATED
+│   └── index.js ✅
+├── middleware/
+│   └── auth.js ✅
+└── utils/
+    └── emailService.js ✅
+```
+
+## BACKEND DEVELOPMENT: COMPLETE ✅
+
+### COMPLETED BACKEND FEATURES:
+
+#### 1. Database Setup ✅
+- **MongoDB Connection**: Mongoose integration with connection string
+- **User Model**: Complete schema with all required fields
+- **Environment Configuration**: .env setup for secure configuration
+
+#### 2. Authentication System ✅
+- **JWT Implementation**: 7-day token expiration
+- **Password Security**: bcrypt hashing with salt rounds 12
+- **Login API**: `/api/v1/auth/login` - Username/email + password
+- **Signup API**: `/api/v1/auth/register` - Full registration with validation
+- **Forgot Password API**: `/api/v1/auth/forgot-password` - Reset request
+
+#### 3. Security & Middleware ✅
+- **Authentication Middleware**: JWT token verification
+- **Role-based Authorization**: User/artist/admin permissions
+- **Rate Limiting**: 100 requests per 15 minutes per IP
+- **CORS**: Configured for frontend communication
+- **Helmet**: Security headers protection
+- **Input Validation**: Joi schema validation for all endpoints
+
+#### 4. Frontend-Backend Integration ✅
+- **API Connection**: All auth forms connected to backend
+- **Error Handling**: User-friendly error messages
+- **Loading States**: UI feedback during API calls
+- **Token Storage**: localStorage integration
+- **Authentication Flow**: Complete login/signup/forgot password cycle
+- **Email Service**: Real Gmail SMTP for OTP delivery
+- **Profile Management**: User dashboard with settings ✅ NEW
+
+### BACKEND TECHNICAL STACK ✅
+- **Express.js 4.16.1**: Web framework
+- **MongoDB + Mongoose**: Database and ODM
+- **JWT**: Authentication tokens
+- **bcryptjs**: Password hashing
+- **Joi**: Input validation
+- **Helmet**: Security headers
+- **CORS**: Cross-origin requests
+- **express-rate-limit**: API rate limiting
+- **nodemailer**: Email service for OTP delivery ✅
+
+### API DOCUMENTATION ✅
+**File**: `docs/api-endpoints.txt`
+**Endpoints**:
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User authentication
+- `POST /api/v1/auth/send-otp` - Send OTP for password reset
+- `POST /api/v1/auth/verify-otp` - Verify OTP code
+- `POST /api/v1/auth/reset-password` - Reset password with verified token
+- `GET /api/v1/users/profile` - Get user profile ✅ NEW
+- `PUT /api/v1/users/profile` - Update user profile ✅ NEW
+- `GET /api/v1/users/purchased` - Get purchased artworks ✅ NEW
+
+### ESTIMATED COMPLETION:
+- **Phase 1**: Frontend UI/UX - ✅ COMPLETE
+- **Phase 2**: Backend API & Database - ✅ COMPLETE
+- **Phase 3**: Artwork Management & Features - 📅 NEXT (Est. 1-2 weeks)
+- **Phase 4**: Deployment & Production - 📅 PLANNED (Est. 1 week)
+
+## PROJECT HEALTH: EXCELLENT ✅
+- All frontend components working perfectly
+- Responsive design implemented
+- Clean, maintainable code
+- Following project specifications
+- Ready for backend integration
+
+## TEAM NOTES:
+- Frontend foundation is solid and professional
+- Instagram-style auth pages look modern and clean
+- Responsive design works across all devices
+- Code follows DAX.txt coding style guidelines
+- Ready to proceed with backend development phase
